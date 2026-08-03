@@ -1,0 +1,11 @@
+/dist
+/node_modules
+/build
+/coverage
+/.nyc_output
+/.idea
+/.agent.ini
+/.ai
+/.docs/expirations-analysis
+/src/scripts/import/data
+

@@ -1,0 +1,192 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "import", "unicorn", "promise"],
+  "rules": {
+    "for-direction": "error",
+    "no-async-promise-executor": "error",
+    "no-case-declarations": "error",
+    "no-compare-neg-zero": "error",
+    "no-cond-assign": "error",
+    "no-constant-binary-expression": "error",
+    "no-constant-condition": "error",
+    "no-control-regex": "error",
+    "no-debugger": "error",
+    "no-delete-var": "error",
+    "no-dupe-else-if": "error",
+    "no-duplicate-case": "error",
+    "no-empty": "error",
+    "no-empty-character-class": "error",
+    "no-empty-pattern": "error",
+    "no-empty-static-block": "error",
+    "no-ex-assign": "error",
+    "no-extra-boolean-cast": "error",
+    "no-fallthrough": "error",
+    "no-global-assign": "error",
+    "no-invalid-regexp": "error",
+    "no-irregular-whitespace": "error",
+    "no-loss-of-precision": "error",
+    "no-misleading-character-class": "error",
+    "no-nonoctal-decimal-escape": "error",
+    "no-prototype-builtins": "error",
+    "no-regex-spaces": "error",
+    "no-self-assign": "error",
+    "no-shadow-restricted-names": "error",
+    "no-sparse-arrays": "error",
+    "no-unassigned-vars": "error",
+    "no-unexpected-multiline": "error",
+    "no-unsafe-finally": "error",
+    "no-unsafe-optional-chaining": "error",
+    "no-unused-labels": "error",
+    "no-unused-private-class-members": "error",
+    "no-useless-default-assignment": "error",
+    "no-useless-backreference": "error",
+    "no-useless-catch": "error",
+    "no-useless-escape": "error",
+    "preserve-caught-error": "error",
+    "require-yield": "error",
+    "use-isnan": "error",
+    "valid-typeof": "error",
+    "constructor-super": "off",
+    "getter-return": "off",
+    "no-class-assign": "off",
+    "no-const-assign": "off",
+    "no-dupe-class-members": "off",
+    "no-dupe-keys": "off",
+    "no-func-assign": "off",
+    "no-import-assign": "off",
+    "no-new-native-nonconstructor": "off",
+    "no-obj-calls": "off",
+    "no-redeclare": "off",
+    "no-setter-return": "off",
+    "no-this-before-super": "off",
+    "no-undef": "off",
+    "no-unreachable": "off",
+    "no-unsafe-negation": "off",
+    "no-var": "error",
+    "no-with": "off",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "await-thenable": "error",
+    "ban-ts-comment": "error",
+    "no-array-constructor": "error",
+    "no-array-delete": "error",
+    "no-base-to-string": "error",
+    "no-duplicate-enum-values": "error",
+    "no-duplicate-type-constituents": "error",
+    "no-empty-object-type": "error",
+    "no-explicit-any": "error",
+    "no-extra-non-null-assertion": "error",
+    "no-for-in-array": "error",
+    "no-implied-eval": "error",
+    "no-misused-new": "error",
+    "no-misused-promises": "error",
+    "no-namespace": "off",
+    "no-non-null-asserted-optional-chain": "error",
+    "no-redundant-type-constituents": "error",
+    "no-require-imports": "error",
+    "no-this-alias": "error",
+    "no-unnecessary-type-assertion": "error",
+    "no-unnecessary-type-constraint": "error",
+    "no-unsafe-assignment": "error",
+    "no-unsafe-call": "error",
+    "no-unsafe-declaration-merging": "error",
+    "no-unsafe-enum-comparison": "error",
+    "no-unsafe-function-type": "error",
+    "no-unsafe-member-access": "error",
+    "no-unsafe-return": "error",
+    "no-unsafe-unary-minus": "error",
+    "no-unused-expressions": "error",
+    "no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
+    ],
+    "no-wrapper-object-types": "error",
+    "no-throw-literal": "off",
+    "only-throw-error": "error",
+    "prefer-as-const": "error",
+    "prefer-namespace-keyword": "error",
+    "prefer-promise-reject-errors": "error",
+    "require-await": "error",
+    "restrict-plus-operands": "error",
+    "restrict-template-expressions": "error",
+    "triple-slash-reference": "error",
+    "unbound-method": "error",
+    "no-floating-promises": "warn",
+    "no-unsafe-argument": "warn",
+    "curly": "off",
+    "new-cap": "off",
+    "no-named-export": "off",
+    "prefer-default-export": "off",
+    "sort-keys": "off",
+    "parameter-properties": "off",
+    "prefer-top-level-await": "off",
+    "require-hook": "off",
+    "no-void": "error",
+    "symbol-description": "off",
+    "no-console": [
+      "warn",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
+    "no-array-reduce": "warn",
+    "prefer-module": "error",
+    "sort-imports": "off",
+    "consistent-type-imports": [
+      "error",
+      {
+        "disallowTypeAnnotations": true
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.spec.ts", "test/**/*.test.ts"],
+      "rules": {
+        "require-hook": "error",
+        "prefer-lowercase-title": "off",
+        "no-hooks": "off",
+        "no-floating-promises": [
+          "error",
+          {
+            "allowForKnownSafeCalls": [
+              {
+                "from": "package",
+                "name": ["describe", "test", "it", "beforeEach", "afterEach"],
+                "package": "node:test"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["migrations/**/*.ts", "seeds/**/*.ts"],
+      "rules": {
+        "filename-case": "off"
+      }
+    }
+  ],
+  "settings": {
+    "typescript": {
+      "tsconfigRootDir": ".",
+      "project": ["./tsconfig.json"]
+    }
+  },
+  "env": {
+    "builtin": true,
+    "node": true
+  },
+  "globals": {},
+  "ignorePatterns": [
+    "node_modules/**",
+    "dist/**",
+    "tsconfig.json",
+    "tsconfig.build.json",
+    "tsconfig.app.json"
+  ]
+}

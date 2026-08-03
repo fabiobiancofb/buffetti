@@ -12,6 +12,7 @@
     "format:check": "pnpm run -r --if-present --parallel format:check",
     "check": "pnpm run -r --if-present --parallel check",
     "check:ci": "pnpm run -r --if-present --parallel check:ci",
+    "git:sync": "node scripts/git-sync.js",
     "dev": "pnpm run prepare && pnpm -r --parallel run --filter @buffetti-workspace/* dev",
     "dev:fe": "pnpm run prepare && pnpm --parallel --filter '@buffetti-workspace/types' --filter '@buffetti-workspace/frontend' run dev",
     "dev:be": "pnpm run prepare && pnpm --parallel --filter '!buffetti-workspace' --filter '!@buffetti-workspace/frontend' run dev",

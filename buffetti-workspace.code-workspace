@@ -24,5 +24,28 @@
       "name": "DB",
       "path": "apps/db"
     }
-  ]
+  ],
+  "settings": {
+    "prettier.enable": false,
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.oxc": "never",
+      "source.addMissingImports.ts": "always",
+      "source.organizeImports": "always"
+    },
+    "[typescript]": {
+      "editor.defaultFormatter": "oxc.oxc-vscode"
+    },
+    "[javascript]": {
+      "editor.defaultFormatter": "oxc.oxc-vscode"
+    },
+    "[javascriptreact]": {
+      "editor.defaultFormatter": "oxc.oxc-vscode"
+    },
+    "[typescriptreact]": {
+      "editor.defaultFormatter": "oxc.oxc-vscode"
+    }
+  }
 }

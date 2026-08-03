@@ -10,8 +10,8 @@
   "scripts": {
     "format": "oxfmt --write",
     "format:check": "oxfmt --check",
-    "lint": "pnpm --dir ../.. exec oxlint apps/migrations",
-    "lint:ci": "pnpm --dir ../.. exec oxlint apps/migrations --deny-warnings",
+    "lint": "oxlint",
+    "lint:ci": "pnpm run lint -- --deny-warnings",
     "typecheck": "tsc --noEmit",
     "check": "concurrently --kill-others-on-fail \"pnpm:format:check\" \"pnpm:typecheck\" \"pnpm:lint\"",
     "check:ci": "concurrently --kill-others-on-fail \"pnpm:format:check\" \"pnpm:typecheck\" \"pnpm:lint:ci\"",
