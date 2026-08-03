@@ -1,0 +1,59 @@
+:root:where([data-mantine-color-scheme='light']) {
+  --mantine-color-error: var(--mantine-color-red-6);
+  --divider-color: var(--mantine-color-gray-3);
+}
+
+:root:where([data-mantine-color-scheme='dark']) {
+  --mantine-color-error: var(--mantine-color-red-4) !important;
+  --divider-color: var(--mantine-color-gray-6);
+}
+
+/* DIVIDER */
+:where([data-mantine-color-scheme='light']) .mantine-Divider-root {
+  --divider-color: var(--mantine-color-gray-3);
+}
+
+:where([data-mantine-color-scheme='dark']) .mantine-Divider-root {
+  --divider-color: var(--mantine-color-gray-6);
+}
+
+/* SKELETON */
+:where([data-mantine-color-scheme='dark']) .skeleton-root {
+  &::before {
+    background-color: var(--mantine-color-dark-4);
+  }
+
+  &::after {
+    background-color: var(--mantine-color-dark-3);
+  }
+}
+
+#root {
+  background-color: var(--mantine-color-bgDefault-0);
+}
+
+:where([data-mantine-color-scheme='dark']) .mantine-Switch-track {
+  background-color: var(--mantine-color-dark-3);
+}
+
+.mantine-Switch-input:checked + .mantine-Switch-track {
+  background-color: var(--mantine-color-bgSuccessFilledDark-6);
+  border-color: var(--mantine-color-bgSuccessFilledDark-6);
+}
+
+.model-link-icon {
+  opacity: 0;
+  transition: opacity 150ms ease;
+  color: var(--mantine-color-gray-5);
+}
+
+.model-link-hover:hover .model-link-icon {
+  opacity: 1;
+}
+
+/* Hover state for "Delete" buttons in table action menus */
+.delete-menu-item:hover,
+.delete-menu-item[data-hovered] {
+  background-color: #bf3b3f1f;
+  color: #e16972;
+}

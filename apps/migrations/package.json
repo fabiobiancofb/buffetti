@@ -1,0 +1,55 @@
+{
+  "name": "@buffetti-workspace/migrations",
+  "version": "0.0.1",
+  "description": "",
+  "main": "./src/index.ts",
+  "types": "./src/index.d.ts",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
+    "lint": "pnpm --dir ../.. exec oxlint apps/migrations",
+    "lint:ci": "pnpm --dir ../.. exec oxlint apps/migrations --deny-warnings",
+    "typecheck": "tsc --noEmit",
+    "check": "concurrently --kill-others-on-fail \"pnpm:format:check\" \"pnpm:typecheck\" \"pnpm:lint\"",
+    "check:ci": "concurrently --kill-others-on-fail \"pnpm:format:check\" \"pnpm:typecheck\" \"pnpm:lint:ci\"",
+    "db:wait": "ts-node scripts/wait-db.ts",
+    "db:codegen": "slopenv-expand kysely-codegen && pnpm run format -- src/index.d.ts",
+    "db:migrate:latest": "slopenv-expand kysely --no-outdated-check migrate:latest",
+    "db:migrate:down": "slopenv-expand kysely --no-outdated-check migrate:down",
+    "db:migrate:rollback": "slopenv-expand kysely --environment=local --no-outdated-check migrate:rollback --all",
+    "db:migrate:new": "slopenv-expand kysely --no-outdated-check migrate:make -x='ts'",
+    "db:seed:make": "slopenv-expand kysely --no-outdated-check seed:make -x='ts'",
+    "db:seed:run": "slopenv-expand kysely --no-outdated-check seed:run",
+    "db:reset": "pnpm run db:migrate:rollback && pnpm run db:migrate:latest && pnpm run db:seed:run",
+    "dev": "pnpm run db:wait && pnpm run db:reset && pnpm run db:codegen",
+    "build": "tsc --project tsconfig.build.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.30.0",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "kysely": "^0.28.14",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.4.0",
+    "@types/node": "^22.19.15",
+    "@types/pg": "^8.20.0",
+    "concurrently": "catalog:",
+    "dotenv-expand": "^12.0.3",
+    "kysely-codegen": "^0.20.0",
+    "kysely-ctl": "^0.20.0",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "slopenv": "^1.0.3",
+    "slopenv-expand": "^1.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

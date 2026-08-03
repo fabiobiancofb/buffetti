@@ -1,0 +1,88 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "import", "unicorn", "promise", "react"],
+  "categories": {
+    "correctness": "error",
+    "perf": "warn",
+    "style": "warn",
+    "pedantic": "warn"
+  },
+  "ignorePatterns": [
+    "node_modules/**",
+    "dist/**",
+    "public/**",
+    "tsconfig.json",
+    "tsconfig.app.json",
+    "tsconfig.node.json"
+  ],
+  "settings": {
+    "typescript": {
+      "tsconfigRootDir": ".",
+      "project": [
+        "./tsconfig.node.json",
+        "./tsconfig.app.json",
+        "./tsconfig.json"
+      ]
+    }
+  },
+  "rules": {
+    "no-misused-promises": "off",
+    "jsx-no-useless-fragment": "off",
+    "jsx-max-depth": "off",
+    "jsx-props-no-spreading": "off",
+    "no-array-reduce": "off",
+    "no-floating-promises": "warn",
+    "eslint/func-style": "off",
+    "prefer-await-to-then": "off",
+    "prefer-module": "off",
+    "no-console": [
+      "warn",
+      {
+        "allow": ["warn", "error", "info"]
+      }
+    ],
+    "capitalized-comments": "off",
+    "no-negated-condition": "off",
+    "no-warning-comments": "off",
+    "no-magic-numbers": "off",
+    "curly": "off",
+    "new-cap": "off",
+    "no-named-export": "off",
+    "prefer-default-export": "off",
+    "sort-keys": "off",
+    "parameter-properties": "off",
+    "prefer-top-level-await": "off",
+    "jest/require-hook": "off",
+    "no-void": "error",
+    "eqeqeq": "off",
+    "no-unused-vars": "error",
+    "eslint/no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
+    ],
+    "no-explicit-any": "warn",
+    "sort-imports": "off",
+    "consistent-type-imports": [
+      "error",
+      {
+        "disallowTypeAnnotations": true
+      }
+    ],
+    "max-statements": "off",
+    "no-ternary": "off",
+    "strict-boolean-expressions": "off",
+    "group-exports": "off",
+    "consistent-type-specifier-style": "off",
+    "id-length": "off",
+    "no-null": "off",
+    "no-namespace": "off",
+    "max-lines-per-function": "off",
+    "no-anonymous-default-export": "off",
+    "exports-last": "off",
+    "max-params": "off",
+    "max-dependencies": "off"
+  }
+}

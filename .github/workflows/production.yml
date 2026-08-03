@@ -1,0 +1,172 @@
+name: Deploy Staging
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup CI
+        run: |
+          set -eux
+          mkdir -p "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          (echo '#!/bin/sh'; echo 'true') > "$HOME/.local/bin/is-ci"
+          chmod +x "$HOME/.local/bin/is-ci"
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: |
+          set -eux
+          pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: |
+          set -eux
+          pnpm run check:ci
+
+      - name: Test
+        env:
+          MAIL_TRANSPORT: '{"jsonTransport":true}'
+          MAIL_FROM: '"Test" <test@example.com>'
+          FRONTEND_URL: 'http://localhost:5174'
+        run: |
+          set -eux
+          pnpm test
+
+      - name: Build
+        run: |
+          set -eux
+          find . -type f \( -name '.env' -o -name '.env.*' \) -delete
+          export VITE_LAST_UPDATE="$(date -u +'%FT%TZ')"
+          pnpm run build
+        env:
+          NODE_ENV: production
+          VITE_APP_ENVIRONMENT: production
+          VITE_API_VERSION: ${{ vars.VITE_API_VERSION }}
+          VITE_ENABLE_MSW: ${{ vars.VITE_ENABLE_MSW }}
+
+      - name: Setup docker
+        run: docker login ghcr.io -u TecnoNews -p "${GITHUB_TOKEN}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Release migrations
+        run: |
+          set -eux
+          retry() {
+            max_attempts="$1"
+            shift
+
+            attempt=1
+            while true; do
+              if "$@"; then
+                return 0
+              fi
+
+              if [ "$attempt" -ge "$max_attempts" ]; then
+                return 1
+              fi
+
+              sleep "$((attempt * 5))"
+              attempt="$((attempt + 1))"
+            done
+          }
+          pnpm --filter '@buffetti-workspace/migrations' --prod deploy dist/migrations
+          docker buildx build --build-arg KYSELY_CTL_VERSION="$(pnpm --filter @buffetti-workspace/migrations exec node -p "require('kysely-ctl/package.json').version")" -f apps/migrations/Dockerfile . -t ghcr.io/tecnonews/buffetti:migrations
+          retry 3 docker push ghcr.io/tecnonews/buffetti:migrations
+
+      - name: Release frontend
+        run: |
+          set -eux
+          retry() {
+            max_attempts="$1"
+            shift
+
+            attempt=1
+            while true; do
+              if "$@"; then
+                return 0
+              fi
+
+              if [ "$attempt" -ge "$max_attempts" ]; then
+                return 1
+              fi
+
+              sleep "$((attempt * 5))"
+              attempt="$((attempt + 1))"
+            done
+          }
+          docker buildx build -f apps/frontend/Dockerfile . -t ghcr.io/tecnonews/buffetti:frontend
+          retry 3 docker push ghcr.io/tecnonews/buffetti:frontend
+
+      - name: Release backend
+        run: |
+          set -eux
+          retry() {
+            max_attempts="$1"
+            shift
+
+            attempt=1
+            while true; do
+              if "$@"; then
+                return 0
+              fi
+
+              if [ "$attempt" -ge "$max_attempts" ]; then
+                return 1
+              fi
+
+              sleep "$((attempt * 5))"
+              attempt="$((attempt + 1))"
+            done
+          }
+          pnpm --filter @buffetti-workspace/backend --prod deploy dist/backend
+          docker buildx build -f apps/backend/Dockerfile . -t ghcr.io/tecnonews/buffetti:latest --label tecnonews.keep=true
+          retry 3 docker push ghcr.io/tecnonews/buffetti:latest
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: release
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [buffetti, safemind]
+    steps:
+      - name: Deploy
+        run: |
+          set -eux
+          curl -sSL --retry 3 \
+            -H 'Accept: text/event-stream' \
+            -H 'X-Hook-Timeout: 3600' \
+            --data-urlencode 'project=${{ matrix.project }}' \
+            --data-urlencode 'token=${{ secrets.GITHUB_TOKEN }}' \
+            'https://cicd.tcnapp.com/deploy' | \
+            awk '{
+              if (match($0, /^error: /)) {
+                print substr($0, 8)
+                exit(1)
+              } else if (match($0, /^error:/)) {
+                print substr($0, 7)
+                exit(1)
+              } else if (match($0, /^data: /)) {
+                print substr($0, 7)
+              } else {
+                print
+              }
+            }'

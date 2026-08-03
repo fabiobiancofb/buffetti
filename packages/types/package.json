@@ -1,0 +1,252 @@
+{
+  "name": "@buffetti-workspace/types",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "prepare": "pnpm run build",
+    "build": "tsdown",
+    "dev": "TSDOWN_WATCH_MODE=1 tsdown --watch",
+    "lint": "pnpm --dir ../.. exec oxlint packages/types",
+    "lint:ci": "pnpm --dir ../.. exec oxlint packages/types --deny-warnings",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
+    "typecheck": "tsc --noEmit",
+    "check": "concurrently --kill-others-on-fail \"pnpm:format:check\" \"pnpm:typecheck\" \"pnpm:lint\"",
+    "check:ci": "concurrently --kill-others-on-fail \"pnpm:format:check\" \"pnpm:typecheck\" \"pnpm:lint:ci\""
+  },
+  "dependencies": {
+    "type-fest": "^5.4.4",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "concurrently": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "rolldown": "1.0.0-rc.3",
+    "tsdown": "0.20.3",
+    "typescript": "catalog:"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./auth/schema": {
+      "import": {
+        "types": "./dist/auth/schema.d.ts",
+        "default": "./dist/auth/schema.mjs"
+      },
+      "require": {
+        "types": "./dist/auth/schema.d.ts",
+        "default": "./dist/auth/schema.js"
+      }
+    },
+    "./auth/type": {
+      "import": {
+        "types": "./dist/auth/type.d.ts",
+        "default": "./dist/auth/type.mjs"
+      },
+      "require": {
+        "types": "./dist/auth/type.d.ts",
+        "default": "./dist/auth/type.js"
+      }
+    },
+    "./consts": {
+      "import": {
+        "types": "./dist/consts.d.ts",
+        "default": "./dist/consts.mjs"
+      },
+      "require": {
+        "types": "./dist/consts.d.ts",
+        "default": "./dist/consts.js"
+      }
+    },
+    "./login-request/schema": {
+      "import": {
+        "types": "./dist/login-request/schema.d.ts",
+        "default": "./dist/login-request/schema.mjs"
+      },
+      "require": {
+        "types": "./dist/login-request/schema.d.ts",
+        "default": "./dist/login-request/schema.js"
+      }
+    },
+    "./login-request/type": {
+      "import": {
+        "types": "./dist/login-request/type.d.ts",
+        "default": "./dist/login-request/type.mjs"
+      },
+      "require": {
+        "types": "./dist/login-request/type.d.ts",
+        "default": "./dist/login-request/type.js"
+      }
+    },
+    "./login-type/const": {
+      "import": {
+        "types": "./dist/login-type/const.d.ts",
+        "default": "./dist/login-type/const.mjs"
+      },
+      "require": {
+        "types": "./dist/login-type/const.d.ts",
+        "default": "./dist/login-type/const.js"
+      }
+    },
+    "./login-type/schema": {
+      "import": {
+        "types": "./dist/login-type/schema.d.ts",
+        "default": "./dist/login-type/schema.mjs"
+      },
+      "require": {
+        "types": "./dist/login-type/schema.d.ts",
+        "default": "./dist/login-type/schema.js"
+      }
+    },
+    "./login-type/type": {
+      "import": {
+        "types": "./dist/login-type/type.d.ts",
+        "default": "./dist/login-type/type.mjs"
+      },
+      "require": {
+        "types": "./dist/login-type/type.d.ts",
+        "default": "./dist/login-type/type.js"
+      }
+    },
+    "./me/schema": {
+      "import": {
+        "types": "./dist/me/schema.d.ts",
+        "default": "./dist/me/schema.mjs"
+      },
+      "require": {
+        "types": "./dist/me/schema.d.ts",
+        "default": "./dist/me/schema.js"
+      }
+    },
+    "./me/type": {
+      "import": {
+        "types": "./dist/me/type.d.ts",
+        "default": "./dist/me/type.mjs"
+      },
+      "require": {
+        "types": "./dist/me/type.d.ts",
+        "default": "./dist/me/type.js"
+      }
+    },
+    "./permission-category/const": {
+      "import": {
+        "types": "./dist/permission-category/const.d.ts",
+        "default": "./dist/permission-category/const.mjs"
+      },
+      "require": {
+        "types": "./dist/permission-category/const.d.ts",
+        "default": "./dist/permission-category/const.js"
+      }
+    },
+    "./permission-category/schema": {
+      "import": {
+        "types": "./dist/permission-category/schema.d.ts",
+        "default": "./dist/permission-category/schema.mjs"
+      },
+      "require": {
+        "types": "./dist/permission-category/schema.d.ts",
+        "default": "./dist/permission-category/schema.js"
+      }
+    },
+    "./permission-category/type": {
+      "import": {
+        "types": "./dist/permission-category/type.d.ts",
+        "default": "./dist/permission-category/type.mjs"
+      },
+      "require": {
+        "types": "./dist/permission-category/type.d.ts",
+        "default": "./dist/permission-category/type.js"
+      }
+    },
+    "./permission-sub-category/const": {
+      "import": {
+        "types": "./dist/permission-sub-category/const.d.ts",
+        "default": "./dist/permission-sub-category/const.mjs"
+      },
+      "require": {
+        "types": "./dist/permission-sub-category/const.d.ts",
+        "default": "./dist/permission-sub-category/const.js"
+      }
+    },
+    "./permission-sub-category/schema": {
+      "import": {
+        "types": "./dist/permission-sub-category/schema.d.ts",
+        "default": "./dist/permission-sub-category/schema.mjs"
+      },
+      "require": {
+        "types": "./dist/permission-sub-category/schema.d.ts",
+        "default": "./dist/permission-sub-category/schema.js"
+      }
+    },
+    "./permission-sub-category/type": {
+      "import": {
+        "types": "./dist/permission-sub-category/type.d.ts",
+        "default": "./dist/permission-sub-category/type.mjs"
+      },
+      "require": {
+        "types": "./dist/permission-sub-category/type.d.ts",
+        "default": "./dist/permission-sub-category/type.js"
+      }
+    },
+    "./permission/const": {
+      "import": {
+        "types": "./dist/permission/const.d.ts",
+        "default": "./dist/permission/const.mjs"
+      },
+      "require": {
+        "types": "./dist/permission/const.d.ts",
+        "default": "./dist/permission/const.js"
+      }
+    },
+    "./permission/schema": {
+      "import": {
+        "types": "./dist/permission/schema.d.ts",
+        "default": "./dist/permission/schema.mjs"
+      },
+      "require": {
+        "types": "./dist/permission/schema.d.ts",
+        "default": "./dist/permission/schema.js"
+      }
+    },
+    "./permission/type": {
+      "import": {
+        "types": "./dist/permission/type.d.ts",
+        "default": "./dist/permission/type.mjs"
+      },
+      "require": {
+        "types": "./dist/permission/type.d.ts",
+        "default": "./dist/permission/type.js"
+      }
+    },
+    "./schemas": {
+      "import": {
+        "types": "./dist/schemas.d.ts",
+        "default": "./dist/schemas.mjs"
+      },
+      "require": {
+        "types": "./dist/schemas.d.ts",
+        "default": "./dist/schemas.js"
+      }
+    },
+    "./util": {
+      "import": {
+        "types": "./dist/util.d.ts",
+        "default": "./dist/util.mjs"
+      },
+      "require": {
+        "types": "./dist/util.d.ts",
+        "default": "./dist/util.js"
+      }
+    }
+  }
+}

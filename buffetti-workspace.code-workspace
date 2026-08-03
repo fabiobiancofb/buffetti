@@ -1,0 +1,28 @@
+{
+  "folders": [
+    {
+      "name": "Root",
+      "path": "."
+    },
+    {
+      "name": "Frontend",
+      "path": "apps/frontend"
+    },
+    {
+      "name": "Backend",
+      "path": "apps/backend"
+    },
+    {
+      "name": "Types",
+      "path": "packages/types"
+    },
+    {
+      "name": "Migrations",
+      "path": "apps/migrations"
+    },
+    {
+      "name": "DB",
+      "path": "apps/db"
+    }
+  ]
+}

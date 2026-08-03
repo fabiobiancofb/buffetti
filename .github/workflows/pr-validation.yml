@@ -1,0 +1,64 @@
+name: PR Validation
+
+on:
+  pull_request:
+    branches:
+      - master
+      - preprod
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup CI
+        run: |
+          set -eux
+          mkdir -p "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          (echo '#!/bin/sh'; echo 'true') > "$HOME/.local/bin/is-ci"
+          chmod +x "$HOME/.local/bin/is-ci"
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: |
+          set -eux
+          pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: |
+          set -eux
+          pnpm run check:ci
+
+      - name: Test
+        env:
+          MAIL_TRANSPORT: '{"jsonTransport":true}'
+          MAIL_FROM: '"Test" <test@example.com>'
+          FRONTEND_URL: 'http://localhost:5174'
+        run: |
+          set -eux
+          pnpm test
+
+      - name: Build
+        run: |
+          set -eux
+          find . -type f \( -name '.env' -o -name '.env.*' \) -delete
+          export VITE_LAST_UPDATE="$(date -u +'%FT%TZ')"
+          pnpm run build
+        env:
+          VITE_APP_ENVIRONMENT: production
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_WS_URL: ${{ vars.VITE_WS_URL }}
+          VITE_API_VERSION: ${{ vars.VITE_API_VERSION }}
+          VITE_ENABLE_MSW: ${{ vars.VITE_ENABLE_MSW }}
+          VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}

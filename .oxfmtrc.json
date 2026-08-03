@@ -15,5 +15,11 @@
       "unknown"
     ]
   },
-  "ignorePatterns": []
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/storage/**"
+  ]
 }

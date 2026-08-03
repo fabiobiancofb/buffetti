@@ -1,0 +1,54 @@
+{
+  "welcome": "Benvenuto, {{name}}",
+  "cancel": "Annulla",
+  "save": "Salva",
+  "confirm": "Conferma",
+  "delete": "Elimina",
+  "add": "Aggiungi",
+  "back": "Indietro",
+  "next": "Avanti",
+  "close": "Chiudi",
+  "yes": "Sì",
+  "no": "No",
+  "error": "Errore",
+  "loading": "Caricamento in corso...",
+  "send": "Invia",
+  "edit": "Modifica",
+  "search": "Cerca",
+  "dataChanged": {
+    "title": "Dati aggiornati in un altro tab",
+    "message": "I dati di questa pagina sono cambiati in un altro tab. Ricarica per vedere la versione aggiornata o annulla per continuare a modificare.",
+    "reload": "Ricarica",
+    "dismiss": "Annulla"
+  },
+  "inactivityReload": {
+    "title": "Pagina rimasta aperta troppo a lungo",
+    "message": "Sei su questa pagina da più di {{minutes}} minuti senza interagire. Ricarica per vedere eventuali aggiornamenti.",
+    "reload": "Ricarica"
+  },
+  "dataDeleted": {
+    "title": "Elemento eliminato in un altro tab",
+    "message": "Questo elemento è già stato eliminato in un altro tab. Ricarica la pagina per aggiornare la vista.",
+    "alreadyDeletedTitle": "Elemento già eliminato",
+    "alreadyDeletedMessage": "Questo elemento è già stato eliminato in un altro tab."
+  },
+  "versionConflict": {
+    "title": "Dati aggiornati da un altro utente",
+    "message": "Il record è stato modificato da un altro utente. Ricarica per visualizzare i dati aggiornati: le modifiche non salvate verranno eliminate.",
+    "reload": "Ricarica dati"
+  },
+  "editor": {
+    "table": {
+      "insert": "Inserisci tabella",
+      "addColumn": "Aggiungi colonna",
+      "addRow": "Aggiungi riga",
+      "deleteColumn": "Elimina colonna",
+      "deleteRow": "Elimina riga",
+      "delete": "Elimina tabella"
+    },
+    "fontSize": {
+      "label": "Dimensione testo",
+      "default": "Predefinita"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # compiled output
-/dist
-/node_modules
-/build
+**/dist
+**/node_modules
+**/build
 
 # Logs
 logs
@@ -16,8 +16,8 @@ lerna-debug.log*
 .DS_Store
 
 # Tests
-/coverage
-/.nyc_output
+**/coverage
+**/.nyc_output
 
 # IDEs and editors
 /.idea
@@ -27,6 +27,14 @@ lerna-debug.log*
 *.launch
 .settings/
 *.sublime-workspace
+CLAUDE.md
+.agent.ini
+.ai
+.docs/expirations-analysis
+
+# Claude Code (personal, not shared)
+.claude/settings.json
+.claude/settings.local.json
 
 # IDE - VSCode
 .vscode/*
@@ -36,12 +44,16 @@ lerna-debug.log*
 !.vscode/extensions.json
 
 # dotenv environment variable files
-.env.local
-.env.*.local
+.env
+.env.*
+apps/backend/.env
 
 # temp directory
 .temp
 .tmp
+
+# graphify output
+graphify-out/
 
 # Runtime data
 pids
@@ -51,3 +63,13 @@ pids
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Storage
+/storage
+
+# graphify knowledge graph
+/wiki
+
+# Personal project files
+apps/frontend/AGENTS.md
+/src/scripts/import/data

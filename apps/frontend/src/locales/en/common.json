@@ -1,0 +1,54 @@
+{
+  "welcome": "Welcome, {{name}}",
+  "cancel": "Cancel",
+  "save": "Save",
+  "confirm": "Confirm",
+  "delete": "Delete",
+  "add": "Add",
+  "back": "Back",
+  "next": "Next",
+  "close": "Close",
+  "yes": "Yes",
+  "no": "No",
+  "error": "Error",
+  "loading": "Loading...",
+  "send": "Send",
+  "edit": "Edit",
+  "search": "Search",
+  "dataChanged": {
+    "title": "Data updated in another tab",
+    "message": "The data on this page changed in another tab. Reload to see the updated version, or dismiss to keep editing.",
+    "reload": "Reload",
+    "dismiss": "Dismiss"
+  },
+  "inactivityReload": {
+    "title": "Page open for too long",
+    "message": "You have been on this page for more than {{minutes}} minutes without interacting. Reload to see any updates.",
+    "reload": "Reload"
+  },
+  "dataDeleted": {
+    "title": "Item deleted in another tab",
+    "message": "This item has already been deleted in another tab. Reload the page to update the view.",
+    "alreadyDeletedTitle": "Item already deleted",
+    "alreadyDeletedMessage": "This item has already been deleted in another tab."
+  },
+  "versionConflict": {
+    "title": "Data updated by another user",
+    "message": "This record was modified by another user. Reload to view the latest data: unsaved changes will be discarded.",
+    "reload": "Reload data"
+  },
+  "editor": {
+    "table": {
+      "insert": "Insert table",
+      "addColumn": "Add column",
+      "addRow": "Add row",
+      "deleteColumn": "Delete column",
+      "deleteRow": "Delete row",
+      "delete": "Delete table"
+    },
+    "fontSize": {
+      "label": "Text size",
+      "default": "Default"
+    }
+  }
+}

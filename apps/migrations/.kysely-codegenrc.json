@@ -1,0 +1,5 @@
+{
+  "dialect": "postgres",
+  "outFile": "./src/index.d.ts",
+  "url": "env(DATABASE_URI)"
+}

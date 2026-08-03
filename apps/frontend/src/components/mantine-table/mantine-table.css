@@ -1,0 +1,90 @@
+div.mantine {
+  width: 100%;
+  height: calc(
+    100dvh - var(--app-shell-header-height) - (var(--mantine-spacing-md) * 2)
+  );
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  opacity: 1;
+}
+
+div.mantine.fullHeight {
+  height: 100% !important;
+}
+
+div.mantine.fullscreen {
+  bottom: 0;
+  height: 100dvh;
+  left: 0;
+  margin: 0;
+  max-height: 100dvh;
+  max-width: 100dvw;
+  padding: 0;
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 100dvw;
+  z-index: var(--mantine-z-index-modal);
+  background-color: var(--mantine-color-bgDefault-0);
+  padding: var(--mantine-spacing-md);
+}
+
+div.mantine.hidden {
+  position: absolute;
+  opacity: 0;
+  z-index: -1;
+}
+
+div.mantine div.topToolbar {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--mantine-spacing-sm);
+}
+
+div.mantine div.bottomToolbar {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+div.tableContainer {
+  flex-grow: 1;
+  width: 100%;
+  overflow: hidden;
+  min-height: 0;
+}
+
+div.mantine .tableCellContent {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+div.mantine .tableCellContent > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+div.mantine .tableCellContent :where(.mantine-Anchor-root, .mantine-Text-root) {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+div.mantine .tableCellContent :where(.mantine-Flex-root) {
+  overflow: hidden;
+}

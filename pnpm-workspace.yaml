@@ -1,0 +1,14 @@
+packages:
+  - apps/*
+  - packages/*
+
+onlyBuiltDependencies:
+  - bcrypt
+
+catalog:
+  concurrently: 9.2.1
+  oxfmt: 0.40.0
+  oxlint: 1.55.0
+  oxlint-tsgolint: 0.16.0
+  typescript: ^5.7.3
+  zod: ^4.3.6

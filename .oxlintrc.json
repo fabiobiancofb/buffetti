@@ -58,7 +58,11 @@
   },
   "overrides": [
     {
-      "files": ["src/**/*.spec.ts", "test/**/*.test.ts"],
+      "files": [
+        "apps/**/*.spec.ts",
+        "apps/**/*.test.ts",
+        "packages/**/*.spec.ts"
+      ],
       "rules": {
         "jest/require-hook": "error",
         "jest/prefer-lowercase-title": "off",
@@ -66,7 +70,12 @@
       }
     },
     {
-      "files": ["migrations/**/*.ts", "seeds/**/*.ts"],
+      "files": [
+        "migrations/**/*.ts",
+        "seeds/**/*.ts",
+        "apps/migrations/migrations/**/*.ts",
+        "apps/migrations/seeds/**/*.ts"
+      ],
       "rules": {
         "unicorn/filename-case": "off"
       }
@@ -75,7 +84,10 @@
   "settings": {
     "typescript": {
       "tsconfigRootDir": ".",
-      "project": ["./tsconfig.json"]
+      "project": [
+        "./apps/*/tsconfig.json",
+        "./packages/*/tsconfig.json"
+      ]
     }
   },
   "options": {
@@ -83,10 +95,14 @@
     "typeCheck": true
   },
   "ignorePatterns": [
-    "node_modules/**",
-    "dist/**",
-    "tsconfig.json",
-    "tsconfig.build.json",
-    "src/database/types/db.d.ts"
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/storage/**",
+    "packages/types/tsdown.config.ts",
+    "apps/migrations/src/index.d.ts",
+    "**/tsconfig.json",
+    "**/tsconfig.build.json"
   ]
 }
